@@ -1,0 +1,44 @@
+// Simpan sebagai: Main.java
+public class Main {
+    public static void main(String[] args) {
+        try {
+            String teks = "HALO WELCOME BACK ASTRONOT STUDIO 2020";
+            
+            // 1. Munculkan Tulisan Welcome (Biar ngga langsung pusing)
+            System.out.println("\n" + "=".repeat(50));
+            for (char c : teks.toCharArray()) {
+                System.out.print(c + " ");
+                Thread.sleep(100);
+            }
+            System.out.println("\n" + "=".repeat(50) + "\n");
+            Thread.sleep(1000);
+
+            // 2. Program Utama: Batik Digital "Nyiksa" RAM & Mata
+            int gurat = 0;
+            while (true) {
+                // Logika Matematika buat bikin lekukan Batik (Sinus)
+                int geser = (int) (Math.sin(gurat * 0.15) * 15 + 15);
+                
+                // Bikin spasi di pinggir buat efek meliuk
+                for (int s = 0; s < geser; s++) {
+                    System.out.print(" ");
+                }
+                
+                // Cetak deretan 1 dan 0
+                for (int j = 0; j < 40; j++) {
+                    // Pakai karakter acak 1/0
+                    System.out.print(Math.random() > 0.5 ? "1" : "0");
+                }
+                
+                System.out.println(); // Pindah baris
+                gurat++;
+                
+                // Jeda biar ngga terlalu ngebut, atur ke 10 kalau mau lebih gila
+                Thread.sleep(30); 
+            }
+            
+        } catch (InterruptedException e) {
+            System.out.println("Program Berhenti.");
+        }
+    }
+}
